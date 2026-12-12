@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brisa & Fuego | Carta Digital - Pichilemu</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #0f1115;
+      --bg-card: #171a21;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --text-muted-custom: #9ca3af;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: #f3f4f6;
+      scroll-behavior: smooth;
+    }
+
+    /* Hero Banner */
+    .hero-section {
+      background: linear-gradient(180deg, rgba(15, 17, 21, 0.72) 0%, rgba(15, 17, 21, 0.96) 100%),
+                  url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .badge-accent {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-weight: 600;
+    }
+
+    /* Sticky Filter Bar */
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      background: rgba(15, 17, 21, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-pills .nav-link {
+      color: #d1d5db;
+      border-radius: 50rem;
+      padding: 0.45rem 1.1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-right: 0.4rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pills .nav-link:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .nav-pills .nav-link.active {
+      background-color: var(--accent);
+      color: #111827;
+      border-color: var(--accent);
+    }
+
+    /* Product Cards */
+    .menu-card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      height: 100%;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .menu-card-img-wrap {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+      background-color: #1f242d;
+    }
+
+    .menu-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .menu-card:hover .menu-card-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .price-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 17, 21, 0.88);
+      backdrop-filter: blur(6px);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 50rem;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .tag-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 17, 21, 0.82);
+      color: #f9fafb;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 50rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #111827;
+      font-weight: 700;
+      border: none;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      color: #111827;
+    }
+
+    .section-title {
+      border-left: 4px solid var(--accent);
+      padding-left: 0.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1030;
+      background-color: #25d366;
+      color: #fff;
+      border-radius: 50rem;
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.04);
+      color: #fff;
+      background-color: #20bd5a;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-8">
+          <span class="badge badge-accent rounded-pill px-3 py-2 mb-3">
+            <i class="bi bi-geo-alt-fill me-1"></i> Pichilemu, Región de O'Higgins • Abierto Hoy
+          </span>
+          <h1 class="display-5 fw-bold text-white mb-2">
+            Brisa &amp; Fuego <span class="text-warning">Restaurante</span>
+          </h1>
+          <p class="lead text-secondary mb-4" style="max-width: 620px;">
+            Cocina casera tradicional, pescados y mariscos frescos de la costa, hamburguesas artesanales, coctelería de autor y repostería de la casa.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#carta" class="btn btn-accent btn-lg px-4">
+              <i class="bi bi-book-half me-2"></i>Explorar Carta
+            </a>
+            <a href="https://wa.me/56987654321?text=Hola%20Brisa%20%26%20Fuego%20Pichilemu%2C%20quisiera%20hacer%20una%20consulta%20o%20reserva." target="_blank" rel="noopener" class="btn btn-outline-light btn-lg px-4">
+              <i class="bi bi-whatsapp text-success me-2"></i>Reservar Mesa
+            </a>
+            <a href="#contacto" class="btn btn-outline-secondary btn-lg px-3">
+              <i class="bi bi-pin-map me-1"></i>Cómo llegar
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="contact-box p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="fw-bold text-white"><i class="bi bi-clock text-warning me-2"></i>Horario de Atención</span>
+              <span class="badge bg-success-subtle text-success border border-success-subtle">Abierto</span>
+            </div>
+            <ul class="list-unstyled small text-secondary mb-3">
+              <li class="mb-1"><strong class="text-light">Lunes a Jueves:</strong> 12:30 – 23:00 hrs</li>
+              <li class="mb-1"><strong class="text-light">Viernes y Sábado:</strong> 12:30 – 01:00 hrs</li>
+              <li><strong class="text-light">Domingo:</strong> 12:30 – 21:30 hrs</li>
+            </ul>
+            <div class="border-top border-secondary border-opacity-25 pt-3 small text-secondary">
+              <i class="bi bi-geo-alt text-warning me-1"></i> Av. Costanera 485, frente a Playa Principal, Pichilemu.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION & SEARCH -->
+  <nav id="carta" class="filter-bar py-3">
+    <div class="container">
+      <div class="row g-2 align-items-center">
+        <div class="col-lg-7">
+          <ul class="nav nav-pills flex-nowrap overflow-auto pb-1 pb-lg-0" id="categoryTabs">
+            <li class="nav-item">
+              <button class="nav-link active" data-filter="all">Todo (30)</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-filter="principales">Platos Principales (6)</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-filter="ensaladas">Ensaladas (6)</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-filter="tragos">Tragos, Vinos y Licores (12)</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-filter="postres">Postres (6)</button>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-5 d-flex gap-2">
+          <div class="input-group">
+            <span class="input-group-text bg-dark border-secondary text-secondary">
+              <i class="bi bi-search"></i>
+            </span>
+            <input type="text" id="searchInput" class="form-control bg-dark border-secondary text-light" placeholder="Buscar plato, ingrediente o trago..." />
+          </div>
+          <button class="btn btn-accent position-relative flex-shrink-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#orderOffcanvas">
+            <i class="bi bi-bag-check-fill"></i>
+            <span class="d-none d-sm-inline ms-1">Pedido</span>
+            <span id="cartBadge" class="badge bg-dark text-warning ms-1">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MENU CONTENT -->
+  <main class="container py-5" id="menuContainer">
+    <!-- Renderizado dinámico por categorías -->
+  </main>
+
+  <!-- CONTACTO & UBICACIÓN PICHILEMU -->
+  <section id="contacto" class="py-5 border-top border-secondary border-opacity-25">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6">
+          <div class="contact-box p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <span class="badge badge-accent rounded-pill px-3 py-2 mb-3">Contacto Directo</span>
+              <h2 class="h3 fw-bold text-white mb-3">Visítanos en Pichilemu o pide para retiro</h2>
+              <p class="text-secondary mb-4">
+                Estamos a pasos del borde costero en el corazón de Pichilemu. Reserva tu mesa para grupos o solicita tu pedido con retiro en local directamente por WhatsApp.
+              </p>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="fs-4 text-warning"><i class="bi bi-geo-alt-fill"></i></div>
+                <div>
+                  <h6 class="fw-bold text-white mb-0">Dirección</h6>
+                  <p class="text-secondary small mb-0">Av. Costanera 485, Sector Playa Principal, Pichilemu, Región de O'Higgins.</p>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="fs-4 text-warning"><i class="bi bi-telephone-fill"></i></div>
+                <div>
+                  <h6 class="fw-bold text-white mb-0">Teléfono y WhatsApp</h6>
+                  <p class="text-secondary small mb-0">+56 9 8765 4321 (Atención en salón y pedidos)</p>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-4">
+                <div class="fs-4 text-warning"><i class="bi bi-envelope-fill"></i></div>
+                <div>
+                  <h6 class="fw-bold text-white mb-0">Correo de Reservas y Eventos</h6>
+                  <p class="text-secondary small mb-0">contacto@brisayfuegopichilemu.cl</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 pt-2">
+              <a href="https://wa.me/56987654321?text=Hola%20Brisa%20%26%20Fuego%20Pichilemu%2C%20me%20gustar%C3%ADa%20reservar%20una%20mesa." target="_blank" rel="noopener" class="btn btn-success fw-bold px-4 py-2">
+                <i class="bi bi-whatsapp me-2"></i>Escribir al WhatsApp
+              </a>
+              <a href="tel:+56987654321" class="btn btn-outline-light fw-semibold px-4 py-2">
+                <i class="bi bi-telephone me-2"></i>Llamar ahora
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="contact-box p-3 h-100 d-flex flex-column">
+            <div class="rounded-3 overflow-hidden flex-grow-1" style="min-height: 320px;">
+              <iframe
+                title="Mapa Pichilemu"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-72.0220%2C-34.3950%2C-71.9950%2C-34.3780&layer=mapnik&marker=-34.3866%2C-72.0085"
+                style="width: 100%; height: 100%; border: 0; filter: invert(90%) hue-rotate(180deg);"
+                loading="lazy">
+              </iframe>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-3 px-2 small text-secondary">
+              <span><i class="bi bi-compass text-warning me-1"></i>Coordenadas: 34°23'11.8"S 72°00'30.6"W</span>
+              <span>Estacionamiento disponible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 border-top border-secondary border-opacity-25 text-center text-secondary small">
+    <div class="container">
+      <p class="mb-1 text-light fw-semibold">Brisa &amp; Fuego Restaurante • Pichilemu, Chile</p>
+      <p class="mb-0">Precios expresados en Pesos Chilenos (CLP) con IVA incluido. Propina sugerida 10% no incluida.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/56987654321?text=Hola%20Brisa%20%26%20Fuego%20Pichilemu%2C%20vengo%20desde%20la%20carta%20digital." target="_blank" rel="noopener" class="whatsapp-float">
+    <i class="bi bi-whatsapp fs-5"></i>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- OFFCANVAS PEDIDO / LISTA DE SELECCIÓN -->
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="orderOffcanvas">
+    <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+      <h5 class="offcanvas-title fw-bold">
+        <i class="bi bi-bag-check text-warning me-2"></i>Tu Selección
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItems" class="flex-grow-1 overflow-auto">
+        <p class="text-secondary text-center my-5">Aún no has agregado platos o tragos a tu lista.</p>
+      </div>
+      <div class="border-top border-secondary border-opacity-25 pt-3 mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-secondary">Total Estimado:</span>
+          <span id="cartTotal" class="fs-4 fw-bold text-warning">$0</span>
+        </div>
+        <button id="sendWhatsappOrder" class="btn btn-success w-100 fw-bold py-2 mb-2" disabled>
+          <i class="bi bi-whatsapp me-2"></i>Enviar Pedido por WhatsApp
+        </button>
+        <button id="clearCartBtn" class="btn btn-outline-secondary w-100 btn-sm">
+          Vaciar lista
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const WHATSAPP_NUMBER = "56987654321";
+
+    const menuData = [
+      // ================= PLATOS PRINCIPALES (6) =================
+      {
+        id: 1,
+        category: "principales",
+        categoryLabel: "Platos Principales",
+        tag: "Más Pedido",
+        name: "Hamburguesa Casera Doble con Papas Rústicas",
+        price: 10900,
+        desc: "Doble medallón artesanal de vacuno, queso cheddar fundido, tocino crocante, cebolla caramelizada y salsa de la casa.",
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        category: "principales",
+        categoryLabel: "Platos Principales",
+        tag: "Clásico Chileno",
+        name: "Churrasco Italiano o Barros Luco al Plato",
+        price: 11500,
+        desc: "Láminas de posta rosada a la plancha con palta fresca, tomate y mayonesa casera (o queso caliente) con papas fritas.",
+        img: "https://images.unsplash.com/photo-1551782450-17144efb9c50?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        category: "principales",
+        categoryLabel: "Platos Principales",
+        tag: "Parrilla",
+        name: "Lomo Vetado a la Parrilla con Agregado",
+        price: 16900,
+        desc: "Corte vacuno de 300 g a punto, acompañado a elección de papas doradas, arroz blanco o puré casero.",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 4,
+        category: "principales",
+        categoryLabel: "Platos Principales",
+        tag: "Pesca del Día",
+        name: "Merluza Austral Frita con Ensalada Chilena",
+        price: 13900,
+        desc: "Filete de merluza en batido crujiente, acompañado de papas fritas o cocidas y ensalada de tomate con cebolla y cilantro.",
+        img: "https://images.unsplash.com/photo-1579208575657-c595a05383b7?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 5,
+        category: "principales",
+        categoryLabel: "Platos Principales",
+        tag: "Especialidad Costa",
+        name: "Reineta a la Plancha con Salsa Margarita",
+        price: 15800,
+        desc: "Filete fresco de reineta sellado a la mantequilla, bañado en salsa cremosa de camarones y mariscos surtidos con arroz.",
+        img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 6,
+        category: "principales",
+        categoryLabel: "Platos Principales",
+        tag: "Mariscos",
+        name: "Paila Marina Tradicional",
+        price: 14500,
+        desc: "Caldo concentrado de pescado y mariscos surtidos (choritos, almejas, machas, camarones y congrio) con cilantro fresco.",
+        img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // ================= ENSALADAS (6) =================
+      {
+        id: 7,
+        category: "ensaladas",
+        categoryLabel: "Ensaladas",
+        tag: "Clásica",
+        name: "Ensalada César con Pollo Grillado",
+        price: 9500,
+        desc: "Mix de lechugas hidropónicas, pechuga de pollo a la plancha, crutones al ajo, láminas de parmesano y aderezo César.",
+        img: "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 8,
+        category: "ensaladas",
+        categoryLabel: "Ensaladas",
+        tag: "Acompañamiento",
+        name: "Ensalada Chilena Tradicional",
+        price: 5200,
+        desc: "Tomate de estación en gajos, cebolla pluma amortiguada, cilantro fresco, aceite de oliva y ají verde opcional.",
+        img: "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 9,
+        category: "ensaladas",
+        categoryLabel: "Ensaladas",
+        tag: "Vegetariana",
+        name: "Ensalada Mediterránea con Queso de Cabra",
+        price: 9800,
+        desc: "Rúcula fresca, tomates cherry, pepino, aceitunas negras, pimentón asado, cubos de queso de cabra y vinagreta.",
+        img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 10,
+        category: "ensaladas",
+        categoryLabel: "Ensaladas",
+        tag: "Fresca del Mar",
+        name: "Ensalada de Camarones y Palta",
+        price: 11200,
+        desc: "Camarones salteados al ajo suave, láminas de palta, mix de hojas verdes, palmitos y aderezo cítrico de limón.",
+        img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 11,
+        category: "ensaladas",
+        categoryLabel: "Ensaladas",
+        tag: "Italiana",
+        name: "Ensalada Caprese Fresca",
+        price: 8900,
+        desc: "Rodajas de tomate fresco, mozzarella fior di latte, albahaca fresca, aceite de oliva extra virgen y reducción de aceto.",
+        img: "https://images.unsplash.com/photo-1529312266912-b33cfce2eefd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 12,
+        category: "ensaladas",
+        categoryLabel: "Ensaladas",
+        tag: "Saludable",
+        name: "Ensalada de Quinoa, Palta y Nueces",
+        price: 9200,
+        desc: "Quinoa tricolor, palta en cubos, choclo dulce, pepino, nueces tostadas y limoneta suave de la casa.",
+        img: "https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // ================= TRAGOS, VINOS Y LICORES (12) =================
+      {
+        id: 13,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Cóctel Chileno",
+        name: "Pisco Sour Tradicional (Catedral)",
+        price: 6500,
+        desc: "Pisco chileno de 40°, jugo de limón sutil recién exprimido, goma y gotas de amargo de Angostura.",
+        img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 14,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Aperitivo",
+        name: "Aperol Spritz",
+        price: 7200,
+        desc: "Aperol, espumante brut bien frío, toque de agua con gas, abundante hielo y rodaja de naranja fresca.",
+        img: "https://images.unsplash.com/photo-1560512823-829485b8bf24?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 15,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Refrescante",
+        name: "Mojito Cubano Clásico",
+        price: 6800,
+        desc: "Ron blanco, hojas de menta fresca, jugo de limón, azúcar rubia, hielo frappé y agua gasificada.",
+        img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 16,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Floral",
+        name: "Ramazzotti Rosato Spritz",
+        price: 7200,
+        desc: "Licor de hibisco y flor de azahar, espumante brut, hielo y frutos rojos frescos.",
+        img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 17,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Frutal",
+        name: "Mango Sour o Maracuyá Sour",
+        price: 6900,
+        desc: "Versión frutal batida en frío con pisco seleccionado, pulpa natural y equilibrio cítrico.",
+        img: "https://images.unsplash.com/photo-1587223962930-cb7f31384c19?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 18,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Vino Tinto",
+        name: "Copa de Vino Reserva (Carmenere / Cabernet)",
+        price: 4800,
+        desc: "Servicio de 180 ml de cepas tintas seleccionadas del Valle de Colchagua o Maipo.",
+        img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 19,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Vino Blanco",
+        name: "Copa de Vino Blanco (Sauvignon Blanc / Chardonnay)",
+        price: 4500,
+        desc: "Servicio frío de 180 ml, fresco y aromático, ideal para acompañar pescados y mariscos.",
+        img: "https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 20,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Botella 750 ml",
+        name: "Botella Vino Gran Reserva (Tinto o Blanco)",
+        price: 18900,
+        desc: "Selección de viñas chilenas de exportación servida a temperatura óptima en mesa.",
+        img: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 21,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Espumante",
+        name: "Copa de Espumante Brut",
+        price: 4900,
+        desc: "Burbujas finas y secas servidas bien frías para aperitivo o brindis.",
+        img: "https://images.unsplash.com/photo-1594372365401-3b5ff14eaaed?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 22,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Destilado",
+        name: "Piscola Clásica (Alto del Carmen / Mistral)",
+        price: 5900,
+        desc: "Pisco chileno envejecido con bebida cola o blanca y abundante hielo.",
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 23,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Botánico",
+        name: "Gin Tonic Clásico o Botánico",
+        price: 7500,
+        desc: "Gin premium, agua tónica, hielo cristalino y botánicos cítricos con enebro.",
+        img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 24,
+        category: "tragos",
+        categoryLabel: "Tragos, Vinos y Licores",
+        tag: "Licor / Bajativo",
+        name: "Whisky Escocés (Vaso 60 ml / En las rocas)",
+        price: 7900,
+        desc: "Whisky escocés etiqueta negra o single malt servido solo o con hielo.",
+        img: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // ================= POSTRES (6) =================
+      {
+        id: 25,
+        category: "postres",
+        categoryLabel: "Postres",
+        tag: "Casero",
+        name: "Tiramisú Casero al Mascarpone",
+        price: 5800,
+        desc: "Capas de bizcocho humedecido en café expreso, crema suave de mascarpone y cacao amargo espolvoreado.",
+        img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 26,
+        category: "postres",
+        categoryLabel: "Postres",
+        tag: "Favorito",
+        name: "Cheesecake de Frutos Rojos",
+        price: 5900,
+        desc: "Base crocante de galleta, relleno cremoso de queso crema y salsa artesanal de frambuesas y arándanos.",
+        img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 27,
+        category: "postres",
+        categoryLabel: "Postres",
+        tag: "Tibio & Frío",
+        name: "Brownie Tibio con Helado de Vainilla",
+        price: 5600,
+        desc: "Bizcocho húmedo de chocolate semiamargo con nueces, servido tibio junto a una bocha de helado artesanal.",
+        img: "https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 28,
+        category: "postres",
+        categoryLabel: "Postres",
+        tag: "Tradición Chilena",
+        name: "Leche Asada Tradicional Chilena",
+        price: 4500,
+        desc: "Receta clásica horneada con caramelo líquido casero, textura firme y cremosa.",
+        img: "https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 29,
+        category: "postres",
+        categoryLabel: "Postres",
+        tag: "Dulce",
+        name: "Torta Tres Leches",
+        price: 5400,
+        desc: "Bizcocho esponjoso remojado en mezcla de tres leches, cubierto con merengue italiano ligeramente dorado.",
+        img: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 30,
+        category: "postres",
+        categoryLabel: "Postres",
+        tag: "Refrescante",
+        name: "Copa de Helado Artesanal (2 Sabores)",
+        price: 4200,
+        desc: "Dos bochas a elección (chocolate, vainilla, frutilla o limón de pica) con salsa de chocolate o manjar.",
+        img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const categoriesOrder = [
+      { key: "principales", title: "Platos Principales", subtitle: "Comida rápida artesanal, carnes a la parrilla, pescados y mariscos" },
+      { key: "ensaladas", title: "Ensaladas Frescas", subtitle: "Preparaciones ligeras, acompañamientos y opciones completas" },
+      { key: "tragos", title: "Tragos, Vinos y Licores", subtitle: "Coctelería clásica, cepas chilenas y destilados" },
+      { key: "postres", title: "Postres de la Casa", subtitle: "Repostería tradicional y opciones dulces para cerrar" }
+    ];
+
+    let currentFilter = "all";
+    let searchQuery = "";
+    let cart = [];
+
+    const formatCLP = (amount) => "$" + amount.toLocaleString("es-CL");
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      container.innerHTML = "";
+
+      const filtered = menuData.filter(item => {
+        const matchesCat = currentFilter === "all" || item.category === currentFilter;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.tag.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5">
+            <i class="bi bi-search fs-1 text-secondary mb-3 d-block"></i>
+            <h4 class="text-white">No encontramos productos con "${searchQuery}"</h4>
+            <p class="text-secondary">Intenta buscar con otro ingrediente o selecciona otra categoría.</p>
+          </div>
+        `;
+        return;
+      }
+
+      categoriesOrder.forEach(cat => {
+        const itemsInCat = filtered.filter(i => i.category === cat.key);
+        if (itemsInCat.length === 0) return;
+
+        const section = document.createElement("section");
+        section.className = "mb-5";
+
+        let cardsHTML = itemsInCat.map(item => `
+          <div class="col-md-6 col-lg-4">
+            <article class="menu-card d-flex flex-column">
+              <div class="menu-card-img-wrap">
+                <img src="${item.img}" alt="${item.name}" loading="lazy" />
+                <span class="tag-pill">${item.tag}</span>
+                <span class="price-pill">${formatCLP(item.price)}</span>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-white mb-2">${item.name}</h5>
+                <p class="text-secondary small flex-grow-1 mb-3">${item.desc}</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
+                  <span class="fw-bold text-warning">${formatCLP(item.price)}</span>
+                  <button class="btn btn-sm btn-accent px-3 rounded-pill" onclick="addToCart(${item.id})">
+                    <i class="bi bi-plus-lg me-1"></i>Agregar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `).join("");
+
+        section.innerHTML = `
+          <div class="mb-4">
+            <h2 class="h3 section-title text-white mb-1">${cat.title}</h2>
+            <p class="text-secondary small mb-0">${cat.subtitle}</p>
+          </div>
+          <div class="row g-4">
+            ${cardsHTML}
+          </div>
+        `;
+
+        container.appendChild(section);
+      });
+    }
+
+    function addToCart(id) {
+      const product = menuData.find(p => p.id === id);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cartBadge");
+      const cartItemsEl = document.getElementById("cartItems");
+      const cartTotalEl = document.getElementById("cartTotal");
+      const sendBtn = document.getElementById("sendWhatsappOrder");
+
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      badge.textContent = totalCount;
+      cartTotalEl.textContent = formatCLP(totalAmount);
+      sendBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p class="text-secondary text-center my-5">Aún no has agregado platos o tragos a tu lista.</p>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map(item => `
+        <div class="d-flex justify-content-between align-items-center py-3 border-bottom border-secondary border-opacity-25">
+          <div class="pe-2">
+            <div class="fw-semibold text-white small">${item.name}</div>
+            <div class="text-warning small fw-bold">${formatCLP(item.price * item.qty)}</div>
+          </div>
+          <div class="btn-group btn-group-sm">
+            <button class="btn btn-outline-secondary text-white" onclick="changeQty(${item.id}, -1)">-</button>
+            <button class="btn btn-dark disabled text-white fw-bold">${item.qty}</button>
+            <button class="btn btn-outline-secondary text-white" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Event Listeners
+    document.querySelectorAll("#categoryTabs .nav-link").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryTabs .nav-link").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderMenu();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      cart = [];
+      updateCartUI();
+    });
+
+    document.getElementById("sendWhatsappOrder").addEventListener("click", () => {
+      if (cart.length === 0) return;
+      let lines = ["Hola *Brisa & Fuego Pichilemu*, me gustaría hacer el siguiente pedido/consulta:"];
+      lines.push("");
+      cart.forEach(item => {
+        lines.push(`• ${item.qty}x ${item.name} (${formatCLP(item.price * item.qty)})`);
+      });
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      lines.push("");
+      lines.push(`*Total estimado: ${formatCLP(totalAmount)}*`);
+      const text = encodeURIComponent(lines.join("\n"));
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
+    });
+
+    // Inicializar carta
+    renderMenu();
+  </script>
+</body>
+</html>
